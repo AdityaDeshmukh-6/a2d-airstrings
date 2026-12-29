@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1018">
+<meta name="description" content="Play a virtual instrument with your hands using your phone camera.">
+<title>A2D AirStrings</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="brandmark" aria-hidden="true"><i></i><i></i><i></i></div><div><h1>AirStrings<span> / A2D</span></h1><p>Gesture instrument</p></div></div><button class="help" id="helpBtn" aria-label="How to play">?</button></header>
+<section class="stage" id="stage" aria-label="Virtual instrument camera">
+ <video id="video" playsinline muted aria-hidden="true"></video><canvas id="canvas" aria-label="Hand tracking display"></canvas>
+ <div class="stage-top"><div class="chip"><span id="statusDot" class="dot"></span><span id="status">Camera off</span></div><div class="chip" id="handsCount">0 hands</div></div>
+ <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+ <div id="welcome" class="welcome">
+  <div class="visual" aria-hidden="true"><div class="orbs left"></div><div class="light-line"></div><div class="orbs right"></div><div class="orbit a"></div><div class="orbit b"></div><span class="sample-note">C4</span></div>
+  <h2>Play the air.</h2><p>Use both hands to stretch and pluck a string of light.</p>
+  <button id="startBtn" class="primary">Enable camera <span>●</span></button>
+  <button id="touchBtn" class="plain">Try without camera</button>
+ </div>
+ <div id="cameraActions" class="camera-actions" hidden><button id="switchBtn" aria-label="Switch camera">↻ <span>Flip</span></button><button id="stopBtn">Stop</button></div>
+ <div id="hint" class="hint" hidden>Show both hands to the camera</div>
+ <div id="touchOverlay" class="touch-overlay" hidden><span>Drag across the stage to play notes</span><button id="returnBtn">Use camera</button></div>
+</section>
+<div id="error" class="error" role="alert" hidden></div>
+<section class="readout">
+ <div class="note-read"><span class="eyebrow">CURRENT NOTE</span><strong id="note">—</strong><span id="freq">Ready to play</span></div>
+ <div class="spectrum" aria-hidden="true" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="mode-read"><span class="eyebrow">GESTURE</span><strong id="gesture">Idle</strong><span id="distance">No hands detected</span></div>
+</section>
+<section class="controls" aria-label="Instrument controls">
+ <div class="control"><label for="sound">Sound</label><select id="sound"><option value="string">Neon strings</option><option value="sine">Soft synth</option><option value="bell">Crystal bell</option><option value="bass">Deep bass</option></select></div>
+ <div class="control"><label for="mode">Play mode</label><select id="mode"><option value="pluck">Pluck</option><option value="hold">Sustain</option><option value="solo">One hand</option></select></div>
+ <div class="control"><label for="scale">Scale</label><select id="scale"><option value="major">C major</option><option value="pentatonic">C pentatonic</option><option value="minor">A minor</option><option value="chromatic">Chromatic</option></select></div>
+ <div class="control"><label for="octave">Octave</label><select id="octave"><option value="3">3 · Low</option><option value="4" selected>4 · Mid</option><option value="5">5 · High</option></select></div>
+ <div class="control volume"><label for="volume">Volume <span id="volValue">65%</span></label><input id="volume" type="range" min="0" max="100" value="65"></div>
+ <button id="muteBtn" class="mute" aria-label="Mute sound">Sound on</button>
+</section>
+<section class="keyboard-section"><div class="section-head"><h2>Touch notes</h2><span>Tap to play</span></div><div id="keys" class="keys"></div></section>
+<footer>Camera processing stays on your device. <span id="fps">Tracking inactive</span></footer>
+</main>
+<dialog id="helpDialog"><button class="close" id="closeHelp" aria-label="Close help">×</button><h2>How to play</h2><ol><li>Prop your phone up and allow camera access. Keep both hands visible in good light.</li><li>Pinch your thumb and index finger on both hands to create a string.</li><li>Move your hands closer or farther apart to change pitch. Release a pinch to pluck the note, then pinch again to reset.</li><li>For continuous sound, select Sustain. In One hand mode, pinch and move one hand horizontally.</li></ol><p>Try the touch keys or touch stage if camera access is unavailable.</p><button class="primary" id="okHelp">Got it</button></dialog>
+<script defer src="app.js"></script>
+</body></html>
