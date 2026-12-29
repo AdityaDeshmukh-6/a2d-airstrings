@@ -1,0 +1,5 @@
+MediaPipe Hands v0.4.1675469240 by Google LLC.
+Distributed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
+Source: https://github.com/google-ai-edge/mediapipe
+Package: https://www.npmjs.com/package/@mediapipe/hands
